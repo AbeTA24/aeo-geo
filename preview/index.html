@@ -1700,7 +1700,15 @@ const WEB_CONTENT = {
     ], why:`Datos de personas guardados de forma organizada (aunque sea en un Excel) son un banco de datos que debe inscribirse [[F16]]. Es gratis [[F15]]. Hubo una multa de 6.5 UIT por no hacerlo [[F17]].`,
        done:`Tienes la constancia.` } },
   'S9.1': { start:{ kind:`link`, label:`Abrir LinkedIn`, url:`https://www.linkedin.com/`, then:`Menú <b>Para negocios</b> → crea una página de empresa "DeRenombre".` },
-    body:{ steps:[ `Crea la página "DeRenombre" con el mismo nombre, descripción y logo de la web.` ], done:`La página existe.` } },
+    body:{ steps:[
+      `Antes de crearla: la página es pública desde el primer minuto. Hazla después de que Compliance responda (S1.1). {{criterio}}`,
+      `<b>Nombre:</b> DeRenombre. <b>URL:</b> derenombre.`,
+      `<b>Sitio web:</b> déjalo vacío hasta tener derenombre.ai funcionando (S7.2). No pongas el link de prueba workers.dev.`,
+      `<b>Sector:</b> escribe "marketing" y elige "Servicios de marketing"; si no aparece, "Servicios de publicidad".`,
+      `<b>Tamaño:</b> 0-1 empleados (eres tú solo; poner más se nota y resta confianza). <b>Tipo:</b> Empresa individual.`,
+      `<b>Logotipo:</b> en Claude Code: "Crea el logo de DeRenombre según marca.md como PNG cuadrado de 400×400 px, con margen, para LinkedIn." Súbelo aquí.`,
+      `<b>Lema</b> (máx. 120 caracteres), por ejemplo: "Que la IA nombre a tu empresa cuando tus clientes preguntan a quién contratar."`,
+    ], done:`La página existe, con logo y lema.` } },
   'S9.2': { start:{ kind:`copy`, label:`Copiar el prompt de datos estructurados`, text:`Agrega JSON-LD Organization (nombre, URL, logo, descripción, sameAs con LinkedIn) en todas las páginas, y Person para mí como autor del blog.`, then:`Pégalo en Claude Code; después prueba en search.google.com/test/rich-results.` },
     body:{ steps:[
       `"Agrega JSON-LD <code>Organization</code> (nombre, URL, logo, descripción, <code>sameAs</code> con LinkedIn) en todas las páginas, y <code>Person</code> para mí como autor del blog." [[Q-SCHEMA]]`,
